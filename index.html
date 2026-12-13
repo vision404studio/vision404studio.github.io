@@ -3,111 +3,165 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VISION 404 — Independent AI Creative Studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="VISION 404 — Independent AI Creative Studio.">
 <title>VISION 404 — Reality Not Found</title>
 <style>
 :root {
   --green: #c4ff00;
   --black: #090909;
 }
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--black);
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+::selection {
+  background: var(--green);
+  color: #000;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: introExit .7s 1.6s forwards;
+  pointer-events: none;
+}
+#intro img {
+  width: min(80%, 420px);
+  animation: logoEnter 1.5s both;
+}
+.loading {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 30px;
+}
+.loading-bar {
+  width: 140px;
+  height: 2px;
+  background: #222;
+  margin-top: 20px;
+}
+.loading-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--green);
+  animation: loading 1.5s both;
+}
+@keyframes loading {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes logoEnter {
+  from { opacity: 0; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes introExit {
+  to { opacity: 0; visibility: hidden; }
+}
+
 header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   padding: 18px 6%;
-  border-bottom: 1px solid #252525;
   background: #000;
+  border-bottom: 1px solid #252525;
 }
-.logo {
-  width: 180px;
-  max-width: 46%;
-}
+.logo { width: 165px; }
 nav {
   display: flex;
   gap: 18px;
 }
 nav a {
-  color: #aaa;
-  text-decoration: none;
   font-size: 11px;
   letter-spacing: 1px;
+  color: #aaa;
+  transition: color .3s;
 }
-nav a:hover {
-  color: var(--green);
-}
+nav a:hover { color: var(--green); }
+
 .hero {
   position: relative;
-  min-height: 85svh;
+  min-height: 85vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 80px 6%;
+  align-items: center;
   overflow: hidden;
   isolation: isolate;
+  padding: 80px 6%;
 }
-.hero::before {
-  content: "";
+.hero-bg {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: linear-gradient(90deg,
-  rgba(0,0,0,.92), rgba(0,0,0,.28)),
-  url('60DBEAB2-C541-420B-81C5-3CCF247B727F.png')
-  center 45% / cover;
+  background: url('60DBEAB2-C541-420B-81C5-3CCF247B727F.png') center center / cover;
+  animation: cinematic 14s ease-in-out infinite alternate;
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse at 75% 50%,
-  #baff0025, transparent 65%);
-  animation: pulse 5s infinite alternate;
-  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.22)),
+  linear-gradient(0deg, #090909, transparent 30%);
 }
-@keyframes pulse {
-  from { opacity: .2; }
-  to { opacity: 1; }
+@keyframes cinematic {
+  from { transform: scale(1); }
+  to { transform: scale(1.13) translateY(-1%); }
 }
-.tag {
+.hero-content {
+  animation: heroEnter 1s 1.7s both;
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.eyebrow {
   color: var(--green);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 4px;
   line-height: 1.8;
+  margin-bottom: 30px;
 }
 h1 {
-  font-size: clamp(58px, 11vw, 150px);
-  line-height: .9;
-  letter-spacing: -3px;
-  margin: 30px 0;
+  font-size: clamp(52px, 10vw, 130px);
+  line-height: .92;
+  letter-spacing: -.05em;
+  margin: 0 0 35px;
 }
-h2 {
-  font-size: clamp(34px, 6vw, 76px);
-  letter-spacing: -2px;
-  line-height: 1.05;
-  margin: 25px 0 40px;
+.acid { color: var(--green); }
+.glitch {
+  display: inline-block;
+  animation: glitch 7s infinite;
 }
-h3 {
-  font-size: 27px;
-  margin: 12px 0;
-}
-span {
-  color: var(--green);
+@keyframes glitch {
+  0%, 91%, 97%, 100% {
+    transform: none;
+    text-shadow: none;
+  }
+  93% {
+    transform: translateX(3px);
+    text-shadow: -3px 0 #fff;
+  }
+  95% {
+    transform: translateX(-3px);
+    text-shadow: 3px 0 #80a000;
+  }
 }
 p {
   color: #aaa;
@@ -116,201 +170,273 @@ p {
 }
 .button {
   display: inline-block;
-  padding: 19px 24px;
   border: 1px solid var(--green);
+  padding: 20px 25px;
   color: var(--green);
-  text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
-  margin-top: 25px;
+  margin-top: 22px;
   transition: .3s;
 }
 .button:hover {
   background: var(--green);
   color: #000;
-  box-shadow: 0 0 30px #baff0040;
+  box-shadow: 0 0 25px #c4ff0033;
 }
+.status {
+  position: absolute;
+  bottom: 20px;
+  right: 6%;
+  font-size: 9px;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+  margin-right: 7px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
 section {
-  padding: 90px 6%;
+  padding: 85px 6%;
   border-bottom: 1px solid #252525;
+}
+h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 0 0 40px;
 }
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 35px;
 }
 .project-image {
   overflow: hidden;
-  border: 1px solid #333;
-  background: #000;
+  border: 1px solid #303030;
 }
 .project-image img {
-  display: block;
   width: 100%;
-  height: auto;
-  transition: transform .6s;
+  transition: transform .8s;
 }
-.project-image:hover img {
-  transform: scale(1.035);
+.project:hover img {
+  transform: scale(1.04);
 }
-.project-info {
-  padding: 25px 0;
+.project-number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 22px;
 }
-.studio p {
-  max-width: 700px;
+h3 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+.studio-text { max-width: 760px; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service {
+  padding: 28px;
+  border: 1px solid #303030;
+  background: linear-gradient(145deg, #131710, #090909);
+  transition: border-color .3s;
+}
+.service:hover {
+  border-color: var(--green);
+}
+.service-id {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.service h3 { font-size: 23px; }
+.service p { font-size: 15px; }
+
+.reveal.pending {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.reveal {
+  transition: opacity .8s ease, transform .8s ease;
 }
 footer {
-  padding: 40px 6%;
-  text-align: center;
+  padding: 55px 6%;
   background: #000;
+  text-align: center;
 }
 footer img {
   width: 240px;
-  max-width: 80%;
+  margin: auto;
 }
 footer p {
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
-.reveal {
-  animation: appear 1s ease both;
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media(max-width: 700px) {
-  .projects {
+
+@media (max-width: 700px) {
+  header { padding: 15px 5%; }
+  .logo { width: 115px; }
+  nav { gap: 10px; }
+  nav a { font-size: 9px; }
+  .projects, .services {
     grid-template-columns: 1fr;
   }
-  nav {
-    gap: 10px;
-  }
-  nav a {
-    font-size: 10px;
-  }
-  section {
-    padding: 65px 6%;
-  }
+  .hero { min-height: 80vh; }
+  section { padding: 70px 6%; }
+  .eyebrow { letter-spacing: 3px; }
 }
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  #intro { display: none; }
+  .reveal.pending {
+    opacity: 1;
+    transform: none;
   }
 }
 </style>
 </head>
 <body>
 
+<div id="intro" aria-hidden="true">
+  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="">
+  <div class="loading">INITIALIZING VISION</div>
+  <div class="loading-bar"></div>
+</div>
+
 <header>
-  <img class="logo"
-  src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png"
-  alt="VISION 404">
+  <a href="#home">
+    <img class="logo" src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="VISION 404">
+  </a>
   <nav>
     <a href="#work">WORK</a>
     <a href="#studio">STUDIO</a>
+    <a href="#services">SERVICES</a>
     <a href="#contact">CONTACT</a>
   </nav>
 </header>
 
 <main>
-<div class="hero">
-  <div class="tag">
-    INDEPENDENT AI CREATIVE STUDIO
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">INDEPENDENT AI CREATIVE STUDIO</div>
+    <h1>REALITY<br>NOT<br><span class="acid glitch">FOUND.</span></h1>
+    <p>Beyond imagination.<br>Beyond reality.</p>
+    <a class="button" href="#work">EXPLORE OUR WORK ↓</a>
   </div>
-  <h1>REALITY<br>NOT<br><span>FOUND.</span></h1>
-  <p>Beyond imagination.<br>Beyond reality.</p>
-  <a class="button" href="#work">
-    EXPLORE OUR WORK ↓
-  </a>
+  <div class="status">
+    <span class="dot"></span>SYSTEM ONLINE // V.02
+  </div>
 </div>
 
 <section id="work">
-  <div class="tag">01 // PORTFOLIO</div>
-  <h2>SELECTED WORK<span>.</span></h2>
-
+  <div class="eyebrow reveal">01 // PORTFOLIO</div>
+  <h2 class="reveal">SELECTED WORK<span class="acid">.</span></h2>
   <div class="projects">
 
-    <article>
+    <article class="project reveal">
       <div class="project-image">
-        <img loading="lazy"
-        src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png"
-        alt="Green eclipse above an alien landscape">
+        <img src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" alt="Green eclipse over an otherworldly landscape" loading="lazy">
       </div>
-      <div class="project-info">
-        <div class="tag">PROJECT_001</div>
-        <h3>THE ORIGIN</h3>
-        <p>Where reality ends, imagination begins.</p>
-      </div>
+      <div class="project-number">PROJECT_001</div>
+      <h3>THE ORIGIN</h3>
+      <p>Where reality ends, imagination begins.</p>
     </article>
 
-    <article>
+    <article class="project reveal">
       <div class="project-image">
-        <img loading="lazy"
-        src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png"
-        alt="Futuristic black Skyline R34">
+        <img src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png" alt="Black Skyline GT-R in a futuristic industrial environment" loading="lazy">
       </div>
-      <div class="project-info">
-        <div class="tag">PROJECT_002</div>
-        <h3>THE MACHINE</h3>
-        <p>Born from imagination.<br>
-        Engineered beyond reality.</p>
-      </div>
+      <div class="project-number">PROJECT_002</div>
+      <h3>THE MACHINE</h3>
+      <p>Born from imagination.<br>Engineered beyond reality.</p>
     </article>
 
   </div>
 </section>
 
-<section id="studio" class="studio">
-  <div class="tag">02 // THE STUDIO</div>
-  <h2>BEYOND <span>REALITY.</span></h2>
-  <p>VISION 404 is an independent AI creative
-  studio exploring the intersection of technology,
-  imagination and visual storytelling.</p>
-  <p>Visuals. Campaigns. Digital Experiences.</p>
+<section id="studio">
+  <div class="eyebrow reveal">02 // THE STUDIO</div>
+  <h2 class="reveal">BEYOND <span class="acid">REALITY.</span></h2>
+  <div class="studio-text reveal">
+    <p>VISION 404 is an independent AI creative studio exploring the intersection of technology, imagination and visual storytelling.</p>
+    <p>Visuals. Campaigns. Digital Experiences.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="eyebrow reveal">03 // OUR SERVICES</div>
+  <h2 class="reveal">BUILT TO <span class="acid">STAND OUT.</span></h2>
+  <div class="services">
+
+    <article class="service reveal">
+      <div class="service-id">01 / VISUALS</div>
+      <h3>AI VISUAL DESIGN</h3>
+      <p>Custom visuals, concept art, cover artwork and creative imagery.</p>
+    </article>
+
+    <article class="service reveal">
+      <div class="service-id">02 / MOTION</div>
+      <h3>CINEMATIC CONTENT</h3>
+      <p>AI-powered motion concepts, cinematic reels and visual storytelling.</p>
+    </article>
+
+    <article class="service reveal">
+      <div class="service-id">03 / CAMPAIGNS</div>
+      <h3>CREATIVE CAMPAIGNS</h3>
+      <p>Distinctive visual concepts for brands, artists and digital campaigns.</p>
+    </article>
+
+  </div>
 </section>
 
 <section id="contact">
-  <div class="tag">03 // CONTACT</div>
-  <h2>LET'S CREATE<br>THE <span>IMPOSSIBLE.</span></h2>
-  <p>Creative collaborations & inquiries.</p>
-  <a class="button"
-  href="https://www.instagram.com/vision404studio/"
-  target="_blank" rel="noopener noreferrer">
-    CONNECT ON INSTAGRAM ↗
-  </a>
+  <div class="eyebrow reveal">04 // CONTACT</div>
+  <h2 class="reveal">LET'S CREATE<br>THE <span class="acid">IMPOSSIBLE.</span></h2>
+  <p class="reveal">Creative collaborations &amp; inquiries.</p>
+  <a class="button reveal" href="https://www.instagram.com/vision404studio/" target="_blank" rel="noopener noreferrer">CONNECT ON INSTAGRAM ↗</a>
 </section>
 </main>
 
 <footer>
-  <img
-  src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png"
-  alt="VISION 404">
+  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="VISION 404" loading="lazy">
   <p>© 2026 VISION 404 STUDIO</p>
   <p>REALITY NOT FOUND.</p>
 </footer>
 
 <script>
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('reveal');
+        entry.target.classList.remove('pending');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
 
-  document.querySelectorAll('article, section h2')
-    .forEach(element => observer.observe(element));
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.add('pending');
+    observer.observe(el);
+  });
 }
 </script>
 
