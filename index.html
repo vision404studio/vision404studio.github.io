@@ -11,6 +11,7 @@
 :root {
   --green: #c4ff00;
   --black: #090909;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -27,51 +28,70 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
 
-#intro {
+#intro:not([hidden]) {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 2;
   background: #000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  animation: introExit .7s 1.6s forwards;
+  display: grid;
+  place-items: center;
   pointer-events: none;
+  animation: intro-out .48s 1.05s var(--ease-out) forwards;
 }
-#intro img {
-  width: min(80%, 420px);
-  animation: logoEnter 1.5s both;
-}
-.loading {
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-top: 30px;
-}
-.loading-bar {
-  width: 140px;
-  height: 2px;
-  background: #222;
-  margin-top: 20px;
-}
-.loading-bar::after {
+#intro::after {
   content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, #d5edb0 3px 4px);
+  opacity: .032;
+}
+.intro-panel {
+  width: min(80vw, 410px);
+  animation: intro-settle .9s var(--ease-out) both;
+}
+.intro-panel img { width: 100%; height: auto; }
+.intro-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 20px 6% 10px;
+  color: #b4b9ab;
+  font: 10px/1.3 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .16em;
+}
+#intro-counter {
+  color: var(--green);
+  font-size: clamp(19px, 5vw, 26px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+.intro-track {
+  margin-inline: 6%;
+  height: 1px;
+  background: #33372d;
+}
+.intro-track span {
   display: block;
   height: 100%;
   background: var(--green);
-  animation: loading 1.5s both;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-progress .925s linear forwards;
 }
-@keyframes loading {
-  from { width: 0; }
-  to { width: 100%; }
+@keyframes intro-progress {
+  to { transform: scaleX(1); }
 }
-@keyframes logoEnter {
-  from { opacity: 0; transform: scale(.85); }
+@keyframes intro-settle {
+  from { opacity: .45; transform: scale(.98) translateY(6px); }
   to { opacity: 1; transform: scale(1); }
 }
-@keyframes introExit {
+@keyframes intro-out {
   to { opacity: 0; visibility: hidden; }
 }
 
@@ -79,57 +99,91 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 18px 6%;
   background: #000;
   border-bottom: 1px solid #252525;
 }
-.logo { width: 165px; }
+.logo { width: 165px; height: auto; }
 nav {
   display: flex;
   gap: 18px;
 }
 nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 11px;
   letter-spacing: 1px;
   color: #aaa;
-  transition: color .3s;
+  transition: color .2s;
 }
-nav a:hover { color: var(--green); }
+nav a:is(:focus-visible, :active) { color: var(--green); }
 
 .hero {
   position: relative;
   min-height: 85vh;
+  min-height: 85svh;
   display: flex;
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  padding: 80px 6%;
+  padding: 80px 6% 92px;
+  background: #080a07;
+}
+.hero-art {
+  position: absolute;
+  inset: 0 0 0 25%;
+  z-index: -2;
 }
 .hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url('60DBEAB2-C541-420B-81C5-3CCF247B727F.png') center center / cover;
-  animation: cinematic 14s ease-in-out infinite alternate;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(1.035);
+  transform-origin: 58% 38%;
 }
+.hero-glow {
+  position: absolute;
+  inset: 2% -5% 10% 7%;
+  background: radial-gradient(ellipse at 73% 33%, #c4ff0030, transparent 41%),
+    radial-gradient(ellipse at 31% 65%, #9fb56d32, transparent 49%);
+  opacity: .36;
+}
+.hero-art::after,
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
+}
+.hero-art::after {
+  inset-inline-start: -5%;
+  background: linear-gradient(90deg, #080a07 4%, #080a07e6 10%, #080a074d 25%, transparent 39%);
+}
+.hero::after {
   z-index: -1;
-  background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,.22)),
-  linear-gradient(0deg, #090909, transparent 30%);
+  background: linear-gradient(0deg, var(--black), transparent 32%),
+    linear-gradient(90deg, #080a074d, transparent 78%);
 }
-@keyframes cinematic {
-  from { transform: scale(1); }
-  to { transform: scale(1.13) translateY(-1%); }
+.hero.motion-ready .hero-bg {
+  animation: eclipse-drift 24s ease-in-out infinite alternate;
 }
-.hero-content {
-  animation: heroEnter 1s 1.7s both;
+.hero.motion-ready .hero-glow {
+  animation: halo-breathe 12s ease-in-out infinite alternate;
 }
-@keyframes heroEnter {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes eclipse-drift {
+  from { transform: scale(1.035); }
+  to { transform: translate3d(-.65%, .85%, 0) scale(1.085); }
+}
+@keyframes halo-breathe {
+  from { opacity: .24; transform: translate3d(-1%, 1%, 0); }
+  to { opacity: .68; transform: translate3d(1.5%, -1%, 0) scale(1.04); }
+}
+.hero-content p {
+  color: #c1c4bb;
+  text-shadow: 0 1px 12px #080a07;
 }
 .eyebrow {
   color: var(--green);
@@ -146,47 +200,62 @@ h1 {
 }
 .acid { color: var(--green); }
 .glitch {
+  position: relative;
   display: inline-block;
-  animation: glitch 7s infinite;
 }
-@keyframes glitch {
-  0%, 91%, 97%, 100% {
-    transform: none;
-    text-shadow: none;
-  }
-  93% {
-    transform: translateX(3px);
-    text-shadow: -3px 0 #fff;
-  }
-  95% {
-    transform: translateX(-3px);
-    text-shadow: 3px 0 #80a000;
-  }
+.glitch-echo {
+  position: absolute;
+  inset: 0;
+  color: #eaffbc;
+  clip-path: inset(40% 0 49%);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
+.glitch-echo::before { content: attr(data-text); }
+.hero.motion-ready .glitch-echo {
+  animation: headline-split 11s 3.5s linear infinite;
+}
+@keyframes headline-split {
+  0%, 2.6%, 100% { opacity: 0; transform: none; }
+  .6%, 1.1% { opacity: .5; transform: translateX(.024em); }
+  1.6% { opacity: .22; transform: translateX(-.015em); }
+}
+.hero.motion-ready:not(.motion-playing) :is(.hero-bg, .hero-glow, .glitch-echo) {
+  animation-play-state: paused;
+}
+.hero:not(.motion-playing) .glitch-echo { visibility: hidden; }
 p {
   color: #aaa;
   font-size: 17px;
   line-height: 1.8;
 }
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
   border: 1px solid var(--green);
-  padding: 20px 25px;
+  padding: 16px 24px;
+  background-color: #090909d6;
   color: var(--green);
   font-size: 11px;
   letter-spacing: 2px;
   margin-top: 22px;
-  transition: .3s;
+  transition: color .22s, background-color .22s, box-shadow .28s, transform .28s var(--ease-out);
 }
-.button:hover {
-  background: var(--green);
+.button:is(:focus-visible, :active) {
+  background-color: var(--green);
   color: #000;
-  box-shadow: 0 0 25px #c4ff0033;
 }
+.button:active { transform: translateY(1px); }
 .status {
   position: absolute;
-  bottom: 20px;
+  bottom: 12px;
   right: 6%;
+  display: flex;
+  gap: 16px;
+  align-items: center;
   font-size: 9px;
   color: var(--green);
   letter-spacing: 2px;
@@ -197,12 +266,30 @@ p {
   height: 6px;
   background: var(--green);
   border-radius: 50%;
-  box-shadow: 0 0 12px var(--green);
+  box-shadow: 0 0 9px #c4ff0059;
   margin-right: 7px;
-  animation: pulse 2s infinite;
 }
-@keyframes pulse {
-  50% { opacity: .4; }
+.motion-control:not([hidden]) {
+  min-height: 44px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: #b4b9ab;
+  font: inherit;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.motion-control:focus-visible { color: var(--green); }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover, .motion-control:hover { color: var(--green); }
+  .button:hover {
+    background-color: var(--green);
+    color: #000;
+    box-shadow: 0 6px 22px #c4ff001f;
+    transform: translateY(-2px);
+  }
+  .button:active { transform: translateY(1px); }
 }
 
 section {
@@ -226,10 +313,8 @@ h2 {
 }
 .project-image img {
   width: 100%;
-  transition: transform .8s;
-}
-.project:hover img {
-  transform: scale(1.04);
+  height: auto;
+  transition: transform .8s var(--ease-out);
 }
 .project-number {
   color: var(--green);
@@ -249,13 +334,14 @@ h3 {
   gap: 18px;
 }
 .service {
-  padding: 28px;
+  padding: clamp(20px, 3vw, 28px);
   border: 1px solid #303030;
   background: linear-gradient(145deg, #131710, #090909);
   transition: border-color .3s;
 }
-.service:hover {
-  border-color: var(--green);
+@media (hover: hover) and (pointer: fine) {
+  .project:hover img { transform: scale(1.035); }
+  .service:hover { border-color: var(--green); }
 }
 .service-id {
   color: var(--green);
@@ -265,12 +351,16 @@ h3 {
 .service h3 { font-size: 23px; }
 .service p { font-size: 15px; }
 
-.reveal.pending {
-  opacity: 0;
-  transform: translateY(30px);
+.reveal.arrived:not(:focus-within) {
+  animation: reveal-in .72s var(--reveal-delay, 0s) var(--ease-out) backwards;
 }
-.reveal {
-  transition: opacity .8s ease, transform .8s ease;
+@keyframes reveal-in {
+  from { opacity: .35; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 701px) {
+  .projects > :nth-child(2), .services > :nth-child(2) { --reveal-delay: 70ms; }
+  .services > :nth-child(3) { --reveal-delay: 140ms; }
 }
 footer {
   padding: 55px 6%;
@@ -279,6 +369,7 @@ footer {
 }
 footer img {
   width: 240px;
+  height: auto;
   margin: auto;
 }
 footer p {
@@ -288,13 +379,22 @@ footer p {
 
 @media (max-width: 700px) {
   header { padding: 15px 5%; }
-  .logo { width: 115px; }
-  nav { gap: 10px; }
+  .logo { width: clamp(90px, 29vw, 115px); }
+  nav { gap: clamp(8px, 2.5vw, 12px); }
   nav a { font-size: 9px; }
   .projects, .services {
     grid-template-columns: 1fr;
   }
-  .hero { min-height: 80vh; }
+  .hero {
+    min-height: 80vh;
+    min-height: 80svh;
+  }
+  .hero-art { inset-inline-start: 0; }
+  .hero-art::after { display: none; }
+  .hero::after {
+    background: linear-gradient(0deg, var(--black), transparent 32%),
+      linear-gradient(90deg, #080a07c9, #080a076b 61%, #080a0733);
+  }
   section { padding: 70px 6%; }
   .eyebrow { letter-spacing: 3px; }
 }
@@ -304,25 +404,26 @@ footer p {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  #intro { display: none; }
-  .reveal.pending {
-    opacity: 1;
-    transform: none;
-  }
+  #intro:not([hidden]), .motion-control:not([hidden]) { display: none; }
 }
 </style>
 </head>
 <body>
 
-<div id="intro" aria-hidden="true">
-  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="">
-  <div class="loading">INITIALIZING VISION</div>
-  <div class="loading-bar"></div>
+<div id="intro" hidden aria-hidden="true">
+  <div class="intro-panel">
+    <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="">
+    <div class="intro-readout">
+      <span>INITIALIZING VISION</span>
+      <span id="intro-counter">000%</span>
+    </div>
+    <div class="intro-track"><span></span></div>
+  </div>
 </div>
 
 <header>
   <a href="#home">
-    <img class="logo" src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="VISION 404">
+    <img class="logo" src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="VISION 404">
   </a>
   <nav>
     <a href="#work">WORK</a>
@@ -334,15 +435,19 @@ footer p {
 
 <main>
 <div class="hero" id="home">
-  <div class="hero-bg"></div>
+  <div class="hero-art" aria-hidden="true">
+    <img class="hero-bg" src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" width="941" height="1672" fetchpriority="high" alt="">
+    <div class="hero-glow"></div>
+  </div>
   <div class="hero-content">
     <div class="eyebrow">INDEPENDENT AI CREATIVE STUDIO</div>
-    <h1>REALITY<br>NOT<br><span class="acid glitch">FOUND.</span></h1>
+    <h1>REALITY<br>NOT<br><span class="acid glitch">FOUND.<span class="glitch-echo" aria-hidden="true" data-text="FOUND."></span></span></h1>
     <p>Beyond imagination.<br>Beyond reality.</p>
     <a class="button" href="#work">EXPLORE OUR WORK ↓</a>
   </div>
   <div class="status">
-    <span class="dot"></span>SYSTEM ONLINE // V.02
+    <span><span class="dot"></span>SYSTEM ONLINE // V.02</span>
+    <button class="motion-control" type="button" hidden>Pause motion</button>
   </div>
 </div>
 
@@ -353,7 +458,7 @@ footer p {
 
     <article class="project reveal">
       <div class="project-image">
-        <img src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" alt="Green eclipse over an otherworldly landscape" loading="lazy">
+        <img src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" width="941" height="1672" alt="Green eclipse over an otherworldly landscape" loading="lazy" decoding="async">
       </div>
       <div class="project-number">PROJECT_001</div>
       <h3>THE ORIGIN</h3>
@@ -362,7 +467,7 @@ footer p {
 
     <article class="project reveal">
       <div class="project-image">
-        <img src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png" alt="Black Skyline GT-R in a futuristic industrial environment" loading="lazy">
+        <img src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png" width="941" height="1672" alt="Black Skyline GT-R in a futuristic industrial environment" loading="lazy" decoding="async">
       </div>
       <div class="project-number">PROJECT_002</div>
       <h3>THE MACHINE</h3>
@@ -416,28 +521,108 @@ footer p {
 </main>
 
 <footer>
-  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" alt="VISION 404" loading="lazy">
+  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="VISION 404" loading="lazy" decoding="async">
   <p>© 2026 VISION 404 STUDIO</p>
   <p>REALITY NOT FOUND.</p>
 </footer>
 
 <script>
-if ('IntersectionObserver' in window &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove('pending');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  document.querySelectorAll('.reveal').forEach(el => {
-    el.classList.add('pending');
-    observer.observe(el);
-  });
+function playIntro() {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (reducedMotion.matches || location.hash || document.hidden ||
+      (navigation && navigation.type !== 'navigate') ||
+      (!navigation && performance.navigation && performance.navigation.type !== 0)) return;
+
+  const intro = document.querySelector('#intro');
+  const counter = document.querySelector('#intro-counter');
+  const countDuration = 925;
+  const interrupts = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'hashchange', 'pagehide'];
+
+  function dismiss() {
+    intro.hidden = true;
+    clearInterval(ticker);
+    clearTimeout(deadline);
+    interrupts.forEach(event => window.removeEventListener(event, dismiss));
+    document.removeEventListener('visibilitychange', dismiss);
+    intro.removeEventListener('animationend', finish);
+  }
+
+  function finish(event) {
+    if (event.target === intro) dismiss();
+  }
+
+  function tick() {
+    if (reducedMotion.matches) {
+      dismiss();
+      return;
+    }
+    const percent = Math.min(Math.floor((performance.now() - start) * 100 / countDuration), 100);
+    counter.textContent = `${String(percent).padStart(3, '0')}%`;
+    if (percent === 100) clearInterval(ticker);
+  }
+
+  interrupts.forEach(event => window.addEventListener(event, dismiss, { passive: true }));
+  document.addEventListener('visibilitychange', dismiss);
+  intro.addEventListener('animationend', finish);
+  intro.hidden = false;
+  const start = performance.now();
+  const ticker = window.setInterval(tick, 32);
+  const deadline = window.setTimeout(dismiss, 1650);
 }
+
+function setupMotion() {
+  const hero = document.querySelector('.hero');
+  const control = hero.querySelector('.motion-control');
+  let inView = true;
+  let paused = false;
+
+  function syncMotion() {
+    const enabled = !reducedMotion.matches;
+    hero.classList.toggle('motion-ready', enabled);
+    hero.classList.toggle('motion-playing', enabled && inView && !paused && !document.hidden);
+    control.hidden = !enabled;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    });
+    heroObserver.observe(hero);
+
+    if (!reducedMotion.matches) {
+      const firstEntries = new WeakSet();
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (firstEntries.has(entry.target) && !reducedMotion.matches) {
+              entry.target.classList.add('arrived');
+            }
+            revealObserver.unobserve(entry.target);
+          }
+          firstEntries.add(entry.target);
+        });
+      }, { rootMargin: '0px 0px 20px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    }
+  }
+
+  control.addEventListener('click', () => {
+    paused = !paused;
+    control.textContent = paused ? 'Resume motion' : 'Pause motion';
+    syncMotion();
+  });
+  document.addEventListener('visibilitychange', syncMotion);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotion);
+  else reducedMotion.addListener(syncMotion);
+  syncMotion();
+}
+
+playIntro();
+setupMotion();
 </script>
 
 </body>
