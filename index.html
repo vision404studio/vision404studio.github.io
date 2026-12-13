@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080909">
+<title>VISION 404 — Reality Not Found</title>
+<style>
+:root {
+  --acid: #c4ff00;
+  --black: #080909;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+  border-bottom: 1px solid #252525;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1px;
+}
+span { color: var(--acid); }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  margin-left: 15px;
+  letter-spacing: 1px;
+}
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 6%;
+  background: radial-gradient(
+    ellipse at 90% 45%,
+    #283900, #080909 65%
+  );
+  position: relative;
+  overflow: hidden;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+.orbit {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 2px solid var(--acid);
+  border-radius: 50%;
+  right: -170px;
+  top: 20%;
+  box-shadow: 0 0 65px #aaff0044,
+    inset 0 0 45px #aaff0022;
+  animation: pulse 5s infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes pulse {
+  from { opacity: .25; transform: scale(.95); }
+  to { opacity: .65; transform: scale(1.05); }
+}
+.label {
+  color: var(--acid);
+  font-size: 11px;
+  letter-spacing: 4px;
+  line-height: 1.8;
+}
+h1 {
+  font-size: clamp(56px, 12vw, 150px);
+  line-height: .9;
+  letter-spacing: -.06em;
+  margin: 30px 0;
+}
+p {
+  color: #a4a4a4;
+  line-height: 1.7;
+}
+.btn {
+  display: inline-block;
+  color: var(--acid);
+  border: 1px solid var(--acid);
+  padding: 16px 24px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  transition: .3s;
+}
+.btn:hover {
+  background: var(--acid);
+  color: black;
+}
+section {
+  padding: 70px 6%;
+  border-top: 1px solid #252525;
+}
+h2 {
+  font-size: clamp(32px, 6vw, 70px);
+  letter-spacing: -2px;
+  margin: 20px 0 35px;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+.visual {
+  aspect-ratio: 4/5;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #30352a;
+}
+.origin {
+  background-image: url('project001.jpg'),
+    radial-gradient(circle, #050505 25%,
+    #c4ff00 27%, #263800 35%, #080909 65%);
+}
+.machine {
+  background-image: url('project002.jpg'),
+    linear-gradient(145deg, #253600, #080909);
+}
+.project {
+  transition: transform .3s;
+}
+.project:hover {
+  transform: translateY(-5px);
+}
+.project h3 {
+  font-size: 22px;
+  margin: 10px 0;
+}
+.number {
+  color: var(--acid);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+footer {
+  padding: 25px 6%;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-top: 1px solid #252525;
+}
+@media(max-width:600px) {
+  .projects { grid-template-columns: 1fr; }
+  .logo { font-size: 20px; }
+  nav a { margin-left: 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { animation: none !important;
+      scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VISION <span>404</span></div>
+  <nav>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="orbit"></div>
+  <div class="label">
+    INDEPENDENT AI CREATIVE STUDIO
+  </div>
+  <h1>REALITY<br>NOT<br><span>FOUND.</span></h1>
+  <p>Beyond imagination.<br>Beyond reality.</p>
+  <a class="btn" href="#work">EXPLORE OUR WORK ↓</a>
+</div>
+
+<section id="work">
+  <div class="label">01 // PORTFOLIO</div>
+  <h2>SELECTED WORK.</h2>
+
+  <div class="projects">
+    <article class="project">
+      <div class="visual origin" role="img"
+        aria-label="The Origin project artwork"></div>
+      <div class="number">PROJECT_001</div>
+      <h3>THE ORIGIN</h3>
+      <p>Where reality ends, imagination begins.</p>
+    </article>
+
+    <article class="project">
+      <div class="visual machine" role="img"
+        aria-label="The Machine project artwork"></div>
+      <div class="number">PROJECT_002</div>
+      <h3>THE MACHINE</h3>
+      <p>Born from imagination.<br>
+      Engineered beyond reality.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="label">02 // THE STUDIO</div>
+  <h2>BEYOND <span>REALITY.</span></h2>
+  <p>VISION 404 is an independent AI creative
+  studio exploring the intersection of technology,
+  imagination and visual storytelling.</p>
+  <p>Visuals. Campaigns. Digital Experiences.</p>
+</section>
+
+<section id="contact">
+  <div class="label">03 // CONTACT</div>
+  <h2>LET'S CREATE<br>THE <span>IMPOSSIBLE.</span></h2>
+  <p>Creative collaborations &amp; inquiries.</p>
+  <a class="btn"
+  href="https://www.instagram.com/vision404studio/"
+  target="_blank" rel="noopener noreferrer">
+    CONNECT ON INSTAGRAM ↗
+  </a>
+</section>
+</main>
+
+<footer>
+  © 2026 VISION 404 STUDIO — REALITY NOT FOUND.
+</footer>
+
+</body>
+</html>
