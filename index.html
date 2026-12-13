@@ -521,7 +521,159 @@ footer p {
 
   </div>
 </section>
+<section id="editions">
+  <style>
+    #editions {
+      --edition-color: #c4ff00;
+      transition: background .5s;
+      background: radial-gradient(
+        ellipse at center,
+        #182008, #090909 75%
+      );
+    }
+    #editions h2 span {
+      color: var(--edition-color);
+    }
+    .edition-display {
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+    .edition-display img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #333;
+    }
+    .edition-options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .edition-btn {
+      background: #101010;
+      color: #aaa;
+      border: 1px solid #444;
+      padding: 15px 18px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .edition-btn.active {
+      border-color: var(--edition-color);
+      color: var(--edition-color);
+      box-shadow: 0 0 18px #ffffff12;
+    }
+    #edition-name {
+      text-align: center;
+      color: var(--edition-color);
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+    #edition-description {
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
 
+  <div class="eyebrow">
+    PROJECT_001 // ALBUM EXPERIENCE
+  </div>
+
+  <h2>LOST <span>SIGNAL.</span></h2>
+
+  <p>One identity. Three realities.</p>
+
+  <div class="edition-display">
+    <img id="edition-image"
+      src="7185566B-1F3F-49F5-8D77-A0EEAD78287D.png"
+      alt="Lost Signal Original Edition"
+      loading="lazy">
+  </div>
+
+  <div class="edition-options">
+    <button type="button"
+      class="edition-btn active"
+      aria-pressed="true"
+      onclick="changeEdition(0,this)">
+      ORIGINAL
+    </button>
+
+    <button type="button"
+      class="edition-btn"
+      aria-pressed="false"
+      onclick="changeEdition(1,this)">
+      GHOST
+    </button>
+
+    <button type="button"
+      class="edition-btn"
+      aria-pressed="false"
+      onclick="changeEdition(2,this)">
+      TOXIC
+    </button>
+  </div>
+
+  <h3 id="edition-name">
+    ORIGINAL EDITION
+  </h3>
+
+  <p id="edition-description">
+    Black &amp; acid green marble vinyl.
+  </p>
+
+  <script>
+    function changeEdition(index, button) {
+      const editions = [
+        {
+          image: "7185566B-1F3F-49F5-8D77-A0EEAD78287D.png",
+          name: "ORIGINAL EDITION",
+          color: "#c4ff00",
+          bg: "#182008",
+          desc: "Black & acid green marble vinyl."
+        },
+        {
+          image: "44043C48-3D4C-43E5-8114-752296B97790.png",
+          name: "GHOST EDITION",
+          color: "#eeeeee",
+          bg: "#292929",
+          desc: "Pure white vinyl. Monochrome identity."
+        },
+        {
+          image: "679D05B3-406C-4BAF-B167-158ED4253BD9.png",
+          name: "TOXIC EDITION",
+          color: "#ff00a8",
+          bg: "#003b32",
+          desc: "Petrol green artwork. Fuchsia & white marble vinyl."
+        }
+      ];
+
+      const e = editions[index];
+      const section = document.getElementById("editions");
+      const img = document.getElementById("edition-image");
+
+      img.src = e.image;
+      img.alt = "Lost Signal " + e.name;
+
+      document.getElementById("edition-name").textContent = e.name;
+      document.getElementById("edition-description").textContent = e.desc;
+
+      section.style.setProperty("--edition-color", e.color);
+      section.style.background =
+        "radial-gradient(ellipse at center," +
+        e.bg + ",#090909 75%)";
+
+      section.querySelectorAll(".edition-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+    }
+  </script>
+</section>
 <section id="studio">
   <div class="eyebrow reveal">02 // THE STUDIO</div>
   <h2 class="reveal">BEYOND <span class="acid">REALITY.</span></h2>
