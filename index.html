@@ -3,315 +3,823 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="VISION 404 — Independent AI Creative Studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="VISION 404 — Independent AI Creative Studio.">
 <title>VISION 404 — Reality Not Found</title>
 <style>
 :root {
   --green: #c4ff00;
   --black: #090909;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--black);
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+::selection {
+  background: var(--green);
+  color: #000;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 5px;
+}
+
+#intro:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: intro-out .48s 1.05s var(--ease-out) forwards;
+}
+#intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, #d5edb0 3px 4px);
+  opacity: .032;
+}
+.intro-panel {
+  width: min(80vw, 410px);
+  animation: intro-settle .9s var(--ease-out) both;
+}
+.intro-panel img { width: 100%; height: auto; }
+.intro-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 20px 6% 10px;
+  color: #b4b9ab;
+  font: 10px/1.3 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .16em;
+}
+#intro-counter {
+  color: var(--green);
+  font-size: clamp(19px, 5vw, 26px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+}
+.intro-track {
+  margin-inline: 6%;
+  height: 1px;
+  background: #33372d;
+}
+.intro-track span {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-progress .925s linear forwards;
+}
+@keyframes intro-progress {
+  to { transform: scaleX(1); }
+}
+@keyframes intro-settle {
+  from { opacity: .45; transform: scale(.98) translateY(6px); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
 header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
   padding: 18px 6%;
-  border-bottom: 1px solid #252525;
   background: #000;
+  border-bottom: 1px solid #252525;
 }
-.logo {
-  width: 180px;
-  max-width: 46%;
-}
+.logo { width: 165px; height: auto; }
 nav {
   display: flex;
   gap: 18px;
 }
 nav a {
-  color: #aaa;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 11px;
   letter-spacing: 1px;
+  color: #aaa;
+  transition: color .2s;
 }
-nav a:hover {
-  color: var(--green);
-}
+nav a:is(:focus-visible, :active) { color: var(--green); }
+
 .hero {
   position: relative;
+  min-height: 85vh;
   min-height: 85svh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 80px 6%;
+  align-items: center;
   overflow: hidden;
   isolation: isolate;
+  padding: 80px 6% 92px;
+  background: #080a07;
 }
-.hero::before {
-  content: "";
+.hero-art {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 25%;
   z-index: -2;
-  background: linear-gradient(90deg,
-  rgba(0,0,0,.92), rgba(0,0,0,.28)),
-  url('60DBEAB2-C541-420B-81C5-3CCF247B727F.png')
-  center 45% / cover;
 }
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(1.035);
+  transform-origin: 58% 38%;
+}
+.hero-glow {
+  position: absolute;
+  inset: 2% -5% 10% 7%;
+  background: radial-gradient(ellipse at 73% 33%, #c4ff0030, transparent 41%),
+    radial-gradient(ellipse at 31% 65%, #9fb56d32, transparent 49%);
+  opacity: .36;
+}
+.hero-art::after,
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 75% 50%,
-  #baff0025, transparent 65%);
-  animation: pulse 5s infinite alternate;
   pointer-events: none;
 }
-@keyframes pulse {
-  from { opacity: .2; }
-  to { opacity: 1; }
+.hero-art::after {
+  inset-inline-start: -5%;
+  background: linear-gradient(90deg, #080a07 4%, #080a07e6 10%, #080a074d 25%, transparent 39%);
 }
-.tag {
+.hero::after {
+  z-index: -1;
+  background: linear-gradient(0deg, var(--black), transparent 32%),
+    linear-gradient(90deg, #080a074d, transparent 78%);
+}
+.hero.motion-ready .hero-bg {
+  animation: eclipse-drift 24s ease-in-out infinite alternate;
+}
+.hero.motion-ready .hero-glow {
+  animation: halo-breathe 12s ease-in-out infinite alternate;
+}
+@keyframes eclipse-drift {
+  from { transform: scale(1.035); }
+  to { transform: translate3d(-.65%, .85%, 0) scale(1.085); }
+}
+@keyframes halo-breathe {
+  from { opacity: .24; transform: translate3d(-1%, 1%, 0); }
+  to { opacity: .68; transform: translate3d(1.5%, -1%, 0) scale(1.04); }
+}
+.hero-content p {
+  color: #c1c4bb;
+  text-shadow: 0 1px 12px #080a07;
+}
+.eyebrow {
   color: var(--green);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 4px;
   line-height: 1.8;
+  margin-bottom: 30px;
 }
 h1 {
-  font-size: clamp(58px, 11vw, 150px);
-  line-height: .9;
-  letter-spacing: -3px;
-  margin: 30px 0;
+  font-size: clamp(52px, 10vw, 130px);
+  line-height: .92;
+  letter-spacing: -.05em;
+  margin: 0 0 35px;
 }
-h2 {
-  font-size: clamp(34px, 6vw, 76px);
-  letter-spacing: -2px;
-  line-height: 1.05;
-  margin: 25px 0 40px;
+.acid { color: var(--green); }
+.glitch {
+  position: relative;
+  display: inline-block;
 }
-h3 {
-  font-size: 27px;
-  margin: 12px 0;
+.glitch-echo {
+  position: absolute;
+  inset: 0;
+  color: #eaffbc;
+  clip-path: inset(40% 0 49%);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-span {
-  color: var(--green);
+.glitch-echo::before { content: attr(data-text); }
+.hero.motion-ready .glitch-echo {
+  animation: headline-split 11s 3.5s linear infinite;
 }
+@keyframes headline-split {
+  0%, 2.6%, 100% { opacity: 0; transform: none; }
+  .6%, 1.1% { opacity: .5; transform: translateX(.024em); }
+  1.6% { opacity: .22; transform: translateX(-.015em); }
+}
+.hero.motion-ready:not(.motion-playing) :is(.hero-bg, .hero-glow, .glitch-echo) {
+  animation-play-state: paused;
+}
+.hero:not(.motion-playing) .glitch-echo { visibility: hidden; }
 p {
   color: #aaa;
   font-size: 17px;
   line-height: 1.8;
 }
 .button {
-  display: inline-block;
-  padding: 19px 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
   border: 1px solid var(--green);
+  padding: 16px 24px;
+  background-color: #090909d6;
   color: var(--green);
-  text-decoration: none;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 2px;
-  margin-top: 25px;
-  transition: .3s;
+  margin-top: 22px;
+  transition: color .22s, background-color .22s, box-shadow .28s, transform .28s var(--ease-out);
 }
-.button:hover {
-  background: var(--green);
+.button:is(:focus-visible, :active) {
+  background-color: var(--green);
   color: #000;
-  box-shadow: 0 0 30px #baff0040;
 }
+.button:active { transform: translateY(1px); }
+.status {
+  position: absolute;
+  bottom: 12px;
+  right: 6%;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 9px;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 9px #c4ff0059;
+  margin-right: 7px;
+}
+.motion-control:not([hidden]) {
+  min-height: 44px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: #b4b9ab;
+  font: inherit;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.motion-control:focus-visible { color: var(--green); }
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover, .motion-control:hover { color: var(--green); }
+  .button:hover {
+    background-color: var(--green);
+    color: #000;
+    box-shadow: 0 6px 22px #c4ff001f;
+    transform: translateY(-2px);
+  }
+  .button:active { transform: translateY(1px); }
+}
+
 section {
-  padding: 90px 6%;
+  padding: 85px 6%;
   border-bottom: 1px solid #252525;
+}
+h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 0 0 40px;
 }
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 35px;
 }
 .project-image {
   overflow: hidden;
-  border: 1px solid #333;
-  background: #000;
+  border: 1px solid #303030;
 }
 .project-image img {
-  display: block;
   width: 100%;
   height: auto;
-  transition: transform .6s;
+  transition: transform .8s var(--ease-out);
 }
-.project-image:hover img {
-  transform: scale(1.035);
+.project-number {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 22px;
 }
-.project-info {
-  padding: 25px 0;
+h3 {
+  font-size: 25px;
+  margin: 15px 0;
 }
-.studio p {
-  max-width: 700px;
+.studio-text { max-width: 760px; }
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid #303030;
+  background: linear-gradient(145deg, #131710, #090909);
+  transition: border-color .3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project:hover img { transform: scale(1.035); }
+  .service:hover { border-color: var(--green); }
+}
+.service-id {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.service h3 { font-size: 23px; }
+.service p { font-size: 15px; }
+
+.reveal.arrived:not(:focus-within) {
+  animation: reveal-in .72s var(--reveal-delay, 0s) var(--ease-out) backwards;
+}
+@keyframes reveal-in {
+  from { opacity: .35; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 701px) {
+  .projects > :nth-child(2), .services > :nth-child(2) { --reveal-delay: 70ms; }
+  .services > :nth-child(3) { --reveal-delay: 140ms; }
 }
 footer {
-  padding: 40px 6%;
-  text-align: center;
+  padding: 55px 6%;
   background: #000;
+  text-align: center;
 }
 footer img {
   width: 240px;
-  max-width: 80%;
+  height: auto;
+  margin: auto;
 }
 footer p {
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
-.reveal {
-  animation: appear 1s ease both;
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media(max-width: 700px) {
-  .projects {
+
+@media (max-width: 700px) {
+  header { padding: 15px 5%; }
+  .logo { width: clamp(90px, 29vw, 115px); }
+  nav { gap: clamp(8px, 2.5vw, 12px); }
+  nav a { font-size: 9px; }
+  .projects, .services {
     grid-template-columns: 1fr;
   }
-  nav {
-    gap: 10px;
+  .hero {
+    min-height: 80vh;
+    min-height: 80svh;
   }
-  nav a {
-    font-size: 10px;
+  .hero-art { inset-inline-start: 0; }
+  .hero-art::after { display: none; }
+  .hero::after {
+    background: linear-gradient(0deg, var(--black), transparent 32%),
+      linear-gradient(90deg, #080a07c9, #080a076b 61%, #080a0733);
   }
-  section {
-    padding: 65px 6%;
-  }
+  section { padding: 70px 6%; }
+  .eyebrow { letter-spacing: 3px; }
 }
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  #intro:not([hidden]), .motion-control:not([hidden]) { display: none; }
 }
 </style>
 </head>
 <body>
 
+<div id="intro" hidden aria-hidden="true">
+  <div class="intro-panel">
+    <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="">
+    <div class="intro-readout">
+      <span>INITIALIZING VISION</span>
+      <span id="intro-counter">000%</span>
+    </div>
+    <div class="intro-track"><span></span></div>
+  </div>
+</div>
+
 <header>
-  <img class="logo"
-  src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png"
-  alt="VISION 404">
+  <a href="#home">
+    <img class="logo" src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="VISION 404">
+  </a>
   <nav>
     <a href="#work">WORK</a>
     <a href="#studio">STUDIO</a>
+    <a href="#services">SERVICES</a>
     <a href="#contact">CONTACT</a>
   </nav>
 </header>
 
 <main>
-<div class="hero">
-  <div class="tag">
-    INDEPENDENT AI CREATIVE STUDIO
+<div class="hero" id="home">
+  <div class="hero-art" aria-hidden="true">
+    <img class="hero-bg" src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" width="941" height="1672" fetchpriority="high" alt="">
+    <div class="hero-glow"></div>
   </div>
-  <h1>REALITY<br>NOT<br><span>FOUND.</span></h1>
-  <p>Beyond imagination.<br>Beyond reality.</p>
-  <a class="button" href="#work">
-    EXPLORE OUR WORK ↓
-  </a>
+  <div class="hero-content">
+    <div class="eyebrow">INDEPENDENT AI CREATIVE STUDIO</div>
+    <h1>REALITY<br>NOT<br><span class="acid glitch">FOUND.<span class="glitch-echo" aria-hidden="true" data-text="FOUND."></span></span></h1>
+    <p>Beyond imagination.<br>Beyond reality.</p>
+    <a class="button" href="#work">EXPLORE OUR WORK ↓</a>
+  </div>
+  <div class="status">
+    <span><span class="dot"></span>SYSTEM ONLINE // V.02</span>
+    <button class="motion-control" type="button" hidden>Pause motion</button>
+  </div>
 </div>
 
 <section id="work">
-  <div class="tag">01 // PORTFOLIO</div>
-  <h2>SELECTED WORK<span>.</span></h2>
+  <div class="eyebrow reveal">01 // PORTFOLIO</div>
+  <h2 class="reveal">SELECTED WORK<span class="acid">.</span></h2>
+  <div class="
+<article class="project reveal" style="grid-column: 1 / -1;">
+  <div class="eyebrow">FEATURED CAMPAIGN // 001</div>
+  <h2>LOST <span class="acid">SIGNAL.</span></h2>
+  <p>A transmission from a world beyond reality.</p>
+
+  <div class="project-image">
+    <img
+      src="2672189F-4118-4EA0-93B1-6BB93CEA7C7B.png"
+      alt="Lost Signal album campaign artwork"
+      loading="lazy"
+      decoding="async">
+  </div>
+
+  <div class="project-number">
+    COVER ARTWORK // CREATIVE DIRECTION
+  </div>
+
+  <h3>THE TRANSMISSION</h3>
+  <p>An experimental album campaign exploring
+  distortion, isolation and digital identity.</p>
 
   <div class="projects">
-
-    <article>
+    <div>
       <div class="project-image">
-        <img loading="lazy"
-        src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png"
-        alt="Green eclipse above an alien landscape">
+        <img
+          src="E18CFF72-EC6E-4540-9EBD-5668D87C5D25.png"
+          alt="Signal Lost promotional poster"
+          loading="lazy"
+          decoding="async">
       </div>
-      <div class="project-info">
-        <div class="tag">PROJECT_001</div>
-        <h3>THE ORIGIN</h3>
-        <p>Where reality ends, imagination begins.</p>
+      <div class="project-number">01 // PROMOTIONAL POSTER</div>
+    </div>
+
+    <div>
+      <div class="project-image">
+        <img
+          src="6DC2BCA4-B2A3-43B8-A9F8-922A6804FDCC.png"
+          alt="Lost Signal VHS motion concept"
+          loading="lazy"
+          decoding="async">
       </div>
+      <div class="project-number">02 // MOTION CONCEPT</div>
+    </div>
+  </div>
+</article>
+
+    <article class="project reveal">
+      <div class="project-image">
+        <img src="60DBEAB2-C541-420B-81C5-3CCF247B727F.png" width="941" height="1672" alt="Green eclipse over an otherworldly landscape" loading="lazy" decoding="async">
+      </div>
+      <div class="project-number">PROJECT_001</div>
+      <h3>THE ORIGIN</h3>
+      <p>Where reality ends, imagination begins.</p>
     </article>
 
-    <article>
+    <article class="project reveal">
       <div class="project-image">
-        <img loading="lazy"
-        src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png"
-        alt="Futuristic black Skyline R34">
+        <img src="B66504AB-CF5D-409B-8E92-E5987238B3F4.png" width="941" height="1672" alt="Black Skyline GT-R in a futuristic industrial environment" loading="lazy" decoding="async">
       </div>
-      <div class="project-info">
-        <div class="tag">PROJECT_002</div>
-        <h3>THE MACHINE</h3>
-        <p>Born from imagination.<br>
-        Engineered beyond reality.</p>
-      </div>
+      <div class="project-number">PROJECT_002</div>
+      <h3>THE MACHINE</h3>
+      <p>Born from imagination.<br>Engineered beyond reality.</p>
+    </article>
+
+  </div>
+</section>
+<section id="editions">
+  <style>
+    #editions {
+      --edition-color: #c4ff00;
+      transition: background .5s;
+      background: radial-gradient(
+        ellipse at center,
+        #182008, #090909 75%
+      );
+    }
+    #editions h2 span {
+      color: var(--edition-color);
+    }
+    .edition-display {
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+    .edition-display img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #333;
+    }
+    .edition-options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .edition-btn {
+      background: #101010;
+      color: #aaa;
+      border: 1px solid #444;
+      padding: 15px 18px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .edition-btn.active {
+      border-color: var(--edition-color);
+      color: var(--edition-color);
+      box-shadow: 0 0 18px #ffffff12;
+    }
+    #edition-name {
+      text-align: center;
+      color: var(--edition-color);
+      letter-spacing: 4px;
+      font-size: 13px;
+    }
+    #edition-description {
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+
+  <div class="eyebrow">
+    PROJECT_001 // ALBUM EXPERIENCE
+  </div>
+
+  <h2>LOST <span>SIGNAL.</span></h2>
+
+  <p>One identity. Three realities.</p>
+
+  <div class="edition-display">
+    <img id="edition-image"
+      src="7185566B-1F3F-49F5-8D77-A0EEAD78287D.png"
+      alt="Lost Signal Original Edition"
+      loading="lazy">
+  </div>
+
+  <div class="edition-options">
+    <button type="button"
+      class="edition-btn active"
+      aria-pressed="true"
+      onclick="changeEdition(0,this)">
+      ORIGINAL
+    </button>
+
+    <button type="button"
+      class="edition-btn"
+      aria-pressed="false"
+      onclick="changeEdition(1,this)">
+      GHOST
+    </button>
+
+    <button type="button"
+      class="edition-btn"
+      aria-pressed="false"
+      onclick="changeEdition(2,this)">
+      TOXIC
+    </button>
+  </div>
+
+  <h3 id="edition-name">
+    ORIGINAL EDITION
+  </h3>
+
+  <p id="edition-description">
+    Black &amp; acid green marble vinyl.
+  </p>
+
+  <script>
+    function changeEdition(index, button) {
+      const editions = [
+        {
+          image: "7185566B-1F3F-49F5-8D77-A0EEAD78287D.png",
+          name: "ORIGINAL EDITION",
+          color: "#c4ff00",
+          bg: "#182008",
+          desc: "Black & acid green marble vinyl."
+        },
+        {
+          image: "44043C48-3D4C-43E5-8114-752296B97790.png",
+          name: "GHOST EDITION",
+          color: "#eeeeee",
+          bg: "#292929",
+          desc: "Pure white vinyl. Monochrome identity."
+        },
+        {
+          image: "679D05B3-406C-4BAF-B167-158ED4253BD9.png",
+          name: "TOXIC EDITION",
+          color: "#ff00a8",
+          bg: "#003b32",
+          desc: "Petrol green artwork. Fuchsia & white marble vinyl."
+        }
+      ];
+
+      const e = editions[index];
+      const section = document.getElementById("editions");
+      const img = document.getElementById("edition-image");
+
+      img.src = e.image;
+      img.alt = "Lost Signal " + e.name;
+
+      document.getElementById("edition-name").textContent = e.name;
+      document.getElementById("edition-description").textContent = e.desc;
+
+      section.style.setProperty("--edition-color", e.color);
+      section.style.background =
+        "radial-gradient(ellipse at center," +
+        e.bg + ",#090909 75%)";
+
+      section.querySelectorAll(".edition-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+    }
+  </script>
+</section>
+<section id="studio">
+  <div class="eyebrow reveal">02 // THE STUDIO</div>
+  <h2 class="reveal">BEYOND <span class="acid">REALITY.</span></h2>
+  <div class="studio-text reveal">
+    <p>VISION 404 is an independent AI creative studio exploring the intersection of technology, imagination and visual storytelling.</p>
+    <p>Visuals. Campaigns. Digital Experiences.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="eyebrow reveal">03 // OUR SERVICES</div>
+  <h2 class="reveal">BUILT TO <span class="acid">STAND OUT.</span></h2>
+  <div class="services">
+
+    <article class="service reveal">
+      <div class="service-id">01 / VISUALS</div>
+      <h3>AI VISUAL DESIGN</h3>
+      <p>Custom visuals, concept art, cover artwork and creative imagery.</p>
+    </article>
+
+    <article class="service reveal">
+      <div class="service-id">02 / MOTION</div>
+      <h3>CINEMATIC CONTENT</h3>
+      <p>AI-powered motion concepts, cinematic reels and visual storytelling.</p>
+    </article>
+
+    <article class="service reveal">
+      <div class="service-id">03 / CAMPAIGNS</div>
+      <h3>CREATIVE CAMPAIGNS</h3>
+      <p>Distinctive visual concepts for brands, artists and digital campaigns.</p>
     </article>
 
   </div>
 </section>
 
-<section id="studio" class="studio">
-  <div class="tag">02 // THE STUDIO</div>
-  <h2>BEYOND <span>REALITY.</span></h2>
-  <p>VISION 404 is an independent AI creative
-  studio exploring the intersection of technology,
-  imagination and visual storytelling.</p>
-  <p>Visuals. Campaigns. Digital Experiences.</p>
-</section>
-
 <section id="contact">
-  <div class="tag">03 // CONTACT</div>
-  <h2>LET'S CREATE<br>THE <span>IMPOSSIBLE.</span></h2>
-  <p>Creative collaborations & inquiries.</p>
-  <a class="button"
-  href="https://www.instagram.com/vision404studio/"
-  target="_blank" rel="noopener noreferrer">
-    CONNECT ON INSTAGRAM ↗
-  </a>
+  <div class="eyebrow reveal">04 // CONTACT</div>
+  <h2 class="reveal">LET'S CREATE<br>THE <span class="acid">IMPOSSIBLE.</span></h2>
+  <p class="reveal">Creative collaborations &amp; inquiries.</p>
+  <a class="button reveal" href="https://www.instagram.com/vision404studio/" target="_blank" rel="noopener noreferrer">CONNECT ON INSTAGRAM ↗</a>
 </section>
 </main>
 
 <footer>
-  <img
-  src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png"
-  alt="VISION 404">
+  <img src="BF01FEE8-B452-435A-A83A-C373CE3D2B34.png" width="2172" height="724" alt="VISION 404" loading="lazy" decoding="async">
   <p>© 2026 VISION 404 STUDIO</p>
   <p>REALITY NOT FOUND.</p>
 </footer>
 
 <script>
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  document.querySelectorAll('article, section h2')
-    .forEach(element => observer.observe(element));
+function playIntro() {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (reducedMotion.matches || location.hash || document.hidden ||
+      (navigation && navigation.type !== 'navigate') ||
+      (!navigation && performance.navigation && performance.navigation.type !== 0)) return;
+
+  const intro = document.querySelector('#intro');
+  const counter = document.querySelector('#intro-counter');
+  const countDuration = 925;
+  const interrupts = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll', 'hashchange', 'pagehide'];
+
+  function dismiss() {
+    intro.hidden = true;
+    clearInterval(ticker);
+    clearTimeout(deadline);
+    interrupts.forEach(event => window.removeEventListener(event, dismiss));
+    document.removeEventListener('visibilitychange', dismiss);
+    intro.removeEventListener('animationend', finish);
+  }
+
+  function finish(event) {
+    if (event.target === intro) dismiss();
+  }
+
+  function tick() {
+    if (reducedMotion.matches) {
+      dismiss();
+      return;
+    }
+    const percent = Math.min(Math.floor((performance.now() - start) * 100 / countDuration), 100);
+    counter.textContent = `${String(percent).padStart(3, '0')}%`;
+    if (percent === 100) clearInterval(ticker);
+  }
+
+  interrupts.forEach(event => window.addEventListener(event, dismiss, { passive: true }));
+  document.addEventListener('visibilitychange', dismiss);
+  intro.addEventListener('animationend', finish);
+  intro.hidden = false;
+  const start = performance.now();
+  const ticker = window.setInterval(tick, 32);
+  const deadline = window.setTimeout(dismiss, 1650);
 }
+
+function setupMotion() {
+  const hero = document.querySelector('.hero');
+  const control = hero.querySelector('.motion-control');
+  let inView = true;
+  let paused = false;
+
+  function syncMotion() {
+    const enabled = !reducedMotion.matches;
+    hero.classList.toggle('motion-ready', enabled);
+    hero.classList.toggle('motion-playing', enabled && inView && !paused && !document.hidden);
+    control.hidden = !enabled;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    });
+    heroObserver.observe(hero);
+
+    if (!reducedMotion.matches) {
+      const firstEntries = new WeakSet();
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (firstEntries.has(entry.target) && !reducedMotion.matches) {
+              entry.target.classList.add('arrived');
+            }
+            revealObserver.unobserve(entry.target);
+          }
+          firstEntries.add(entry.target);
+        });
+      }, { rootMargin: '0px 0px 20px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    }
+  }
+
+  control.addEventListener('click', () => {
+    paused = !paused;
+    control.textContent = paused ? 'Resume motion' : 'Pause motion';
+    syncMotion();
+  });
+  document.addEventListener('visibilitychange', syncMotion);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotion);
+  else reducedMotion.addListener(syncMotion);
+  syncMotion();
+}
+
+playIntro();
+setupMotion();
 </script>
 
 </body>
