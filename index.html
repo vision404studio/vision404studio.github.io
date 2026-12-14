@@ -454,7 +454,7 @@ footer p {
 <section id="work">
   <div class="eyebrow reveal">01 // PORTFOLIO</div>
   <h2 class="reveal">SELECTED WORK<span class="acid">.</span></h2>
-  <div class="
+  <div class="projects">
 <article class="project reveal" style="grid-column: 1 / -1;">
   <div class="eyebrow">FEATURED CAMPAIGN // 001</div>
   <h2>LOST <span class="acid">SIGNAL.</span></h2>
@@ -674,6 +674,382 @@ footer p {
     }
   </script>
 </section>
+  
+<style>
+#no-saints {
+  --red: #e52b40;
+  background: radial-gradient(ellipse at top, #26080d, #090909 65%);
+}
+#no-saints .eyebrow,
+#no-saints .ns-accent {
+  color: var(--red);
+}
+.ns-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+.ns-hero img,
+.ns-gallery img,
+.ns-lookbook img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #383030;
+}
+.ns-title {
+  font-size: clamp(48px, 8vw, 110px);
+  line-height: .95;
+  margin: 20px 0;
+  letter-spacing: -.06em;
+}
+.ns-tagline {
+  color: #ddd;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+.ns-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e52b40, transparent);
+  margin: 65px 0;
+}
+.ns-lookbook {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+.ns-lookbook img {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #101010;
+}
+.ns-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+.ns-btn {
+  background: #111;
+  color: #aaa;
+  border: 1px solid #444;
+  min-height: 44px;
+  padding: 14px 20px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.ns-btn.active {
+  color: #ff5266;
+  border-color: #e52b40;
+  box-shadow: 0 0 20px #e52b4020;
+}
+.ns-btn:focus-visible {
+  outline-color: #ff5266;
+}
+.ns-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 35px;
+}
+.ns-caption {
+  color: #e52b40;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 18px 0;
+}
+.ns-collection {
+  width: 100%;
+  margin-top: 30px;
+  border: 1px solid #383030;
+}
+@media (max-width: 700px) {
+  .ns-hero,
+  .ns-gallery {
+    grid-template-columns: 1fr;
+  }
+  .ns-divider {
+    margin: 45px 0;
+  }
+}
+</style>
+
+<section id="no-saints">
+
+  <div class="eyebrow reveal">
+    FEATURED CAMPAIGN // 002
+  </div>
+
+  <div class="ns-hero reveal">
+
+    <img
+      src="89644632-AEC6-4732-BC6B-E49F005F7E15.png"
+      alt="No Saints official campaign poster"
+      loading="lazy"
+      decoding="async">
+
+    <div>
+      <div class="ns-caption">
+        FASHION CAMPAIGN // 2026
+      </div>
+
+      <h2 class="ns-title">
+        NO<br>SAINTS<span class="ns-accent">.</span>
+      </h2>
+
+      <div class="ns-tagline">
+        NOT MADE TO BELONG.
+      </div>
+
+      <p>
+        Born outside the rules.
+        Built for the misunderstood.
+        Designed to stand apart.
+      </p>
+
+      <p>
+        An independent streetwear concept
+        exploring rebellion, identity and
+        the beauty of imperfection.
+      </p>
+
+      <div class="ns-caption">
+        COLLECTION 001
+      </div>
+
+      <a class="button"
+        style="border-color:#e52b40;color:#ff5266"
+        href="#ns-lookbook">
+        EXPLORE THE COLLECTION ↓
+      </a>
+    </div>
+
+  </div>
+
+  <div class="ns-divider"></div>
+
+  <div id="ns-lookbook" class="ns-lookbook">
+
+    <div class="eyebrow">
+      01 // INTERACTIVE LOOKBOOK
+    </div>
+
+    <h2>THE <span class="ns-accent">GARMENTS.</span></h2>
+
+    <div class="ns-controls"
+      role="group"
+      aria-label="Select garment">
+
+      <button type="button"
+        class="ns-btn active"
+        data-garment="icon"
+        aria-pressed="true"
+        onclick="nsSelectGarment('icon')">
+        ICON
+      </button>
+
+      <button type="button"
+        class="ns-btn"
+        data-garment="fallen"
+        aria-pressed="false"
+        onclick="nsSelectGarment('fallen')">
+        FALLEN
+      </button>
+
+    </div>
+
+    <img id="ns-image"
+      src="CF87FFE2-7543-482C-8911-973563C1FBA9.png"
+      alt="Icon hoodie front view"
+      loading="lazy"
+      decoding="async">
+
+    <div class="ns-controls"
+      role="group"
+      aria-label="Select garment view">
+
+      <button type="button"
+        class="ns-btn active"
+        data-angle="front"
+        aria-pressed="true"
+        onclick="nsSelectAngle('front')">
+        FRONT
+      </button>
+
+      <button type="button"
+        class="ns-btn"
+        data-angle="back"
+        aria-pressed="false"
+        onclick="nsSelectAngle('back')">
+        BACK
+      </button>
+
+      <button type="button"
+        class="ns-btn"
+        data-angle="details"
+        aria-pressed="false"
+        onclick="nsSelectAngle('details')">
+        DETAILS
+      </button>
+
+    </div>
+
+    <div aria-live="polite">
+      <h3 id="ns-name">ICON HOODIE</h3>
+
+      <div class="ns-caption" id="ns-number">
+        001 // WASHED BLACK
+      </div>
+
+      <p id="ns-description">
+        Oversized silhouette. Silver signature
+        embroidery. An identity without words.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="ns-divider"></div>
+
+  <div class="eyebrow">
+    02 // THE COLLECTION
+  </div>
+
+  <h2>BEYOND <span class="ns-accent">CONFORMITY.</span></h2>
+
+  <p>
+    A complete streetwear universe.
+    Garment concepts, accessories,
+    visual identity and creative direction.
+  </p>
+
+  <img class="ns-collection"
+    src="DE3AE8F0-A496-4BB0-AE40-5F745459B933.png"
+    alt="No Saints Collection 001 complete lookbook"
+    loading="lazy"
+    decoding="async">
+
+  <div class="ns-divider"></div>
+
+  <div class="eyebrow">
+    03 // CAMPAIGN ARTWORK
+  </div>
+
+  <h2>THE <span class="ns-accent">MANIFESTO.</span></h2>
+
+  <div class="ns-gallery">
+
+    <div>
+      <img
+        src="C2994905-0437-4568-B155-14A49217804C.png"
+        alt="No Saints Collection 001 promotional poster"
+        loading="lazy"
+        decoding="async">
+      <div class="ns-caption">
+        01 // CAMPAIGN POSTER
+      </div>
+    </div>
+
+    <div>
+      <img
+        src="54C81B74-F414-4BE0-BBA0-24FED7B8588E.png"
+        alt="No Saints brand identity poster"
+        loading="lazy"
+        decoding="async">
+      <div class="ns-caption">
+        02 // BRAND MANIFESTO
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ns-divider"></div>
+
+  <div style="text-align:center">
+    <div class="ns-caption">
+      VISION 404 STUDIO // PROJECT 002
+    </div>
+    <h3>NOT MADE TO BELONG.</h3>
+    <p>
+      Independent AI-driven fashion concept.
+      Brand identity, visual design and art direction.
+      Concept garments, not products for sale.
+    </p>
+  </div>
+
+</section>
+
+<script>
+const nsGarments = {
+  icon: {
+    name: "ICON HOODIE",
+    number: "001 // WASHED BLACK",
+    description: "Oversized silhouette. Silver signature embroidery. An identity without words.",
+    front: "CF87FFE2-7543-482C-8911-973563C1FBA9.png",
+    back: "227482F9-7E44-4885-9BB6-BDB77A6A5DFF.png",
+    details: "8574BE99-3147-47CC-9405-7B91407C6124.png"
+  },
+  fallen: {
+    name: "FALLEN HOODIE",
+    number: "002 // WASHED BLACK",
+    description: "A statement of rebellion. Sculptural artwork, chains and crimson accents.",
+    front: "6F84F46B-B888-433F-BE32-5165C572B319.png",
+    back: "559BCE60-48ED-495D-A4D4-23993D762AC9.png",
+    details: "1F620A3A-DB2F-4432-9ACA-F8E95ACE8658.png"
+  }
+};
+
+let nsCurrentGarment = "icon";
+let nsCurrentAngle = "front";
+
+function nsUpdate() {
+  const garment = nsGarments[nsCurrentGarment];
+  const image = document.getElementById("ns-image");
+
+  image.src = garment[nsCurrentAngle];
+  image.alt = garment.name + " " + nsCurrentAngle;
+
+  document.getElementById("ns-name").textContent =
+    garment.name;
+
+  document.getElementById("ns-number").textContent =
+    garment.number;
+
+  document.getElementById("ns-description").textContent =
+    garment.description;
+
+  document.querySelectorAll("#no-saints [data-garment]")
+    .forEach(button => {
+      const active =
+        button.dataset.garment === nsCurrentGarment;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+  document.querySelectorAll("#no-saints [data-angle]")
+    .forEach(button => {
+      const active =
+        button.dataset.angle === nsCurrentAngle;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+}
+
+function nsSelectGarment(garment) {
+  nsCurrentGarment = garment;
+  nsCurrentAngle = "front";
+  nsUpdate();
+}
+
+function nsSelectAngle(angle) {
+  nsCurrentAngle = angle;
+  nsUpdate();
+}
+</script>
+
+
 <section id="studio">
   <div class="eyebrow reveal">02 // THE STUDIO</div>
   <h2 class="reveal">BEYOND <span class="acid">REALITY.</span></h2>
